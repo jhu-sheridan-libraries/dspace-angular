@@ -333,7 +333,7 @@ function serverSideRender(req, res, next, sendToUser: boolean = true) {
       // Only hand the error to Express when no response has been sent. Once a response is out (CSR
       // fallback, redirect or cached copy), the default Express error handler can no longer respond:
       // it would only print the same stack trace a second time and destroy the client's socket.
-      if (!res.headersSent) {
+      if (hasValue(err) && !res.headersSent) {
         next(err);
       }
     });
